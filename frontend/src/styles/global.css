@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&display=swap');
+
+/* ── Variables ── */
+:root {
+  --bg:     #fdfaff;
+  --bg2:    #f5eeff;
+  --bg3:    #ede4ff;
+  --surf:   #ffffff;
+  --surf2:  #faf5ff;
+  --bdr:    rgba(168,85,247,0.15);
+  --bdr-h:  rgba(168,85,247,0.45);
+
+  --p:      #9333ea;
+  --pl:     #c084fc;
+  --pd:     #7c3aed;
+  --p50:    #faf5ff;
+  --p100:   #f3e8ff;
+  --p200:   #e9d5ff;
+  --p300:   #d8b4fe;
+  --p400:   #c084fc;
+  --p500:   #a855f7;
+  --p600:   #9333ea;
+  --p700:   #7c3aed;
+  --p800:   #6d28d9;
+
+  --txt:    #1e1035;
+  --txt2:   #4a3270;
+  --txt3:   #8b6db5;
+  --txt4:   #c4aee8;
+
+  --ok:     #22c55e;
+  --err:    #ef4444;
+  --warn:   #f59e0b;
+
+  --fh:     'Playfair Display', Georgia, serif;
+  --fb:     'Outfit', system-ui, sans-serif;
+
+  --r-sm:   8px;
+  --r-md:   14px;
+  --r-lg:   20px;
+  --r-xl:   28px;
+  --r-full: 9999px;
+
+  --sh-sm:  0 2px 8px rgba(147,51,234,0.08);
+  --sh-md:  0 8px 28px rgba(147,51,234,0.14);
+  --sh-lg:  0 20px 60px rgba(147,51,234,0.2);
+  --sh-glow:0 0 40px rgba(147,51,234,0.3);
+
+  --tr: 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--fb);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--p400);border-radius:99px}
+
+/* ── Typography ── */
+h1,h2,h3,h4,h5{font-family:var(--fh);font-weight:700;line-height:1.2;color:var(--txt)}
+h1{font-size:clamp(2rem,5vw,3.5rem)}
+h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+h3{font-size:clamp(1.1rem,2vw,1.6rem)}
+h4{font-size:1.15rem}
+p{color:var(--txt2);line-height:1.7}
+a{color:inherit;text-decoration:none}
+
+/* ── Keyframes ── */
+@keyframes fadeUp    {from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn    {from{opacity:0}to{opacity:1}}
+@keyframes slideR    {from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideL    {from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+@keyframes floatY    {0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shimmer   {0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes spin      {from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse     {0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.75;transform:scale(0.96)}}
+@keyframes glow      {0%,100%{box-shadow:0 0 18px rgba(147,51,234,0.25)}50%{box-shadow:0 0 40px rgba(147,51,234,0.55)}}
+@keyframes grad      {0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes orb1      {0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(45px,-35px) scale(1.12)}66%{transform:translate(-22px,22px) scale(0.94)}}
+@keyframes orb2      {0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-35px,45px) scale(1.08)}66%{transform:translate(28px,-18px) scale(0.92)}}
+@keyframes orb3      {0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(22px,32px) scale(1.06)}66%{transform:translate(-38px,-22px) scale(0.96)}}
+@keyframes sparkle   {0%,100%{opacity:0;transform:scale(0) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(180deg)}}
+@keyframes scaleIn   {from{opacity:0;transform:scale(0.92)}to{opacity:1;transform:scale(1)}}
+@keyframes borderAnim{0%,100%{border-color:rgba(168,85,247,0.3)}50%{border-color:rgba(168,85,247,0.7)}}
+
+/* ── Utilities ── */
+.fade-up      {animation:fadeUp 0.5s ease forwards}
+.fade-in      {animation:fadeIn 0.4s ease forwards}
+.scale-in     {animation:scaleIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards}
+.float-y      {animation:floatY 4s ease-in-out infinite}
+.glow-anim    {animation:glow 2.5s ease infinite}
+.spin-slow    {animation:spin 8s linear infinite}
+.pulse-anim   {animation:pulse 2.5s ease infinite}
+
+.container    {width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.page-wrapper {min-height:100vh;background:var(--bg)}
+.page-content {padding:44px 0 90px}
+
+/* ── Glass ── */
+.glass{background:rgba(255,255,255,0.72);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(168,85,247,0.18);border-radius:var(--r-lg)}
+
+/* ── Card ── */
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r-lg);padding:28px;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr);box-shadow:var(--sh-sm)}
+.card:hover{border-color:var(--bdr-h);box-shadow:var(--sh-md);transform:translateY(-2px)}
+.card-purple{border-color:rgba(168,85,247,0.3);box-shadow:0 0 28px rgba(147,51,234,0.08)}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;border-radius:var(--r-full);font-family:var(--fb);font-size:0.9rem;font-weight:600;letter-spacing:0.02em;cursor:pointer;border:none;transition:all var(--tr);white-space:nowrap;position:relative;overflow:hidden}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,var(--p500),var(--p700));color:#fff;box-shadow:0 4px 16px rgba(147,51,234,0.35)}
+.btn-primary:hover:not(:disabled){background:linear-gradient(135deg,var(--p400),var(--p600));box-shadow:0 8px 28px rgba(147,51,234,0.5);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--p);border:1.5px solid var(--p)}
+.btn-outline:hover:not(:disabled){background:var(--bg2);transform:translateY(-1px)}
+.btn-ghost{background:var(--bg2);color:var(--txt2);border:1px solid var(--bdr)}
+.btn-ghost:hover:not(:disabled){background:var(--bg3);color:var(--txt);border-color:var(--bdr-h)}
+.btn-sm{padding:8px 18px;font-size:0.82rem}
+.btn-lg{padding:15px 36px;font-size:1rem}
+
+/* ── Forms ── */
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-label{font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--txt3)}
+.form-input{background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r-md);color:var(--txt);font-family:var(--fb);font-size:0.95rem;padding:13px 16px;outline:none;transition:all var(--tr);width:100%}
+.form-input:focus{border-color:var(--p500);box-shadow:0 0 0 4px rgba(168,85,247,0.1)}
+.form-input::placeholder{color:var(--txt4)}
+
+/* ── Spinner ── */
+.spinner{display:inline-block;border-radius:50%;border:2.5px solid rgba(147,51,234,0.2);border-top-color:var(--p500);animation:spin 0.7s linear infinite}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:var(--r-full);font-size:0.7rem;font-weight:600;letter-spacing:0.04em}
+.badge-purple{background:var(--p100);color:var(--p700);border:1px solid var(--p200)}
+.badge-green{background:#dcfce7;color:#16a34a;border:1px solid #bbf7d0}
+.badge-blue{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe}
+
+/* ── Steps ── */
+.steps{display:flex;align-items:center;margin-bottom:36px;gap:0}
+.step-item{display:flex;align-items:center;flex:1;min-width:0}
+.step-circle{width:36px;height:36px;border-radius:50%;border:2px solid var(--bdr);background:var(--surf);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:var(--txt3);flex-shrink:0;transition:all var(--tr)}
+.step-circle.active{border-color:var(--p500);background:linear-gradient(135deg,var(--p500),var(--p700));color:#fff;box-shadow:0 4px 14px rgba(147,51,234,0.35)}
+.step-circle.done{border-color:var(--ok);background:var(--ok);color:#fff}
+.step-label{font-size:0.7rem;color:var(--txt3);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-label.active{color:var(--p600);font-weight:600}
+.step-label.done{color:var(--ok);font-weight:500}
+.step-line{flex:1;height:2px;background:var(--bdr);margin:0 8px;border-radius:2px;transition:background 0.4s}
+.step-line.done{background:linear-gradient(90deg,var(--p400),var(--p600))}
+
+/* ── Upload ── */
+.upload-zone{border:2px dashed var(--bdr);border-radius:var(--r-lg);padding:44px 24px;text-align:center;cursor:pointer;transition:all var(--tr);background:var(--surf)}
+.upload-zone:hover{border-color:var(--p500);background:var(--p50);box-shadow:0 0 0 4px rgba(168,85,247,0.08)}
+
+/* ── Color swatch ── */
+.color-dot{width:32px;height:32px;border-radius:50%;border:2.5px solid rgba(255,255,255,0.8);box-shadow:0 2px 8px rgba(0,0,0,0.15);display:inline-block;transition:transform var(--tr);cursor:pointer}
+.color-dot:hover{transform:scale(1.2)}
+
+/* ── Outfit tag ── */
+.otag{display:inline-flex;align-items:center;padding:6px 14px;border-radius:var(--r-full);border:1px solid var(--bdr);background:var(--surf);font-size:0.82rem;color:var(--txt2);transition:all var(--tr)}
+.otag:hover{border-color:var(--p400);color:var(--p700);background:var(--p50)}
+
+/* ── Eyebrow ── */
+.eyebrow{font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--p600);margin-bottom:6px}
+
+/* ── Divider ── */
+.divider{border:none;border-top:1px solid var(--bdr);margin:20px 0}
+
+/* ── BG mesh ── */
+.mesh-bg{background:radial-gradient(ellipse at 20% 20%,rgba(192,132,252,0.18) 0%,transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(147,51,234,0.12) 0%,transparent 55%),radial-gradient(ellipse at 50% 0%,rgba(240,171,252,0.1) 0%,transparent 60%),var(--bg)}
+
+/* ── Result ── */
+.result-icon{width:50px;height:50px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--p100),var(--p200));border:1px solid var(--p300);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+
+/* ── Shimmer ── */
+.sk{background:linear-gradient(90deg,var(--p100) 25%,var(--p50) 50%,var(--p100) 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px}
+
+/* ── Grid ── */
+@media(max-width:768px){
+  .hide-mob{display:none!important}
+  .container{padding:0 16px}
+  .grid-2,.grid-3{grid-template-columns:1fr!important}
+}

@@ -1,0 +1,17 @@
+# React
+frontend/node_modules/
+
+# Python
+backend/venv/
+backend/__pycache__/
+
+# Environment files
+frontend/.env
+backend/.env
+
+# Build files
+build/
+dist/
+
+# Python cache
+*.pyc
